@@ -135,6 +135,8 @@ def battle(player, wizard):
         print("2. Use Special Ability")
         print("3. Heal")
         print("4. View Stats")
+        print("5. Choose Different Character")
+        print("6. Quit Game")
 
         choice = input("Choose an action: ")
 
@@ -150,6 +152,11 @@ def battle(player, wizard):
             player.heal(amount)
         elif choice == '4':
             player.display_stats()
+        elif choice == '5':
+            player = create_character()
+        elif choice == '6':
+            print("Quitting game. Goodbye!")
+            break
         else:
             print("Invalid choice. Try again.")
 
