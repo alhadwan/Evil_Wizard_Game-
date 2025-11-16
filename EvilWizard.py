@@ -10,19 +10,29 @@ class Character:
                                            # "john" "The Dark Wizard"
     def attack(self, opponent): # ex. attack(player, wizard)
         # use isinstance() to check if an object belongs to a certain class or subclass
+        # Determine damage for this attack without mutating the character's base attack_power
         if isinstance(self, Warrior):
-            self.attack_power = random.randint(1, 25)
+            damage = random.randint(1, 25)
         elif isinstance(self, Mage):
-            self.attack_power = random.randint(1, 35)
+            damage = random.randint(1, 35)
         elif isinstance(self, Archer):
-            self.attack_power = random.randint(1, 35)
+            damage = random.randint(1, 35)
         elif isinstance(self, Paladin):
-            self.attack_power = random.randint(1, 35)
+            damage = random.randint(1, 35)
+        else:
+            # default: use the character's attack_power attribute
+            damage = self.attack_power
 
-        opponent.health -= self.attack_power
-        print(f"{self.name} attacks {opponent.name} for {self.attack_power} damage!")
+        # Apply damage to opponent's health but never below zero
+        opponent.health = max(opponent.health - damage, 0)
+
+        # Print information about the attack, the damage is accordingly to the instance class
+        print(
+            f"{self.name} attacks {opponent.name} for {damage} damage! "
+            f"{opponent.name} now has {opponent.health} health."
+        )
         if opponent.health <= 0:
-            print(f"{opponent.name} has been defeated!")
+            print(f"{opponent.name} has been defeated!!!")
 
     # Heal method to restore health
     def heal(self, amount):
@@ -81,6 +91,7 @@ class Archer(Character):
                 print(f"{self.name} failed to evade the attack.")
         else:
             print("Invalid ability choice.")
+            
 # Create Paladin subclass of Character
 class Paladin(Character):
     def __init__(self, name):
@@ -160,6 +171,7 @@ def battle(player, wizard):
         else:
             print("Invalid choice. Try again.")
 
+        # the wizard keeps attacking every turn
         if wizard.health > 0:
             wizard.regenerate()
             wizard.attack(player)
